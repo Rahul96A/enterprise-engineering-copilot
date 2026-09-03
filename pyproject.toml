@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engineering-copilot"
+version = "1.0.0"
+description = "Enterprise Engineering Copilot — shared engineering context, agents, and lifecycle knowledge."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Engineering Copilot" }]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30.0",
+  "psycopg[binary]>=3.2.0",
+  "alembic>=1.14.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "email-validator>=2.2.0",
+  "PyJWT[crypto]>=2.10.0",
+  "bcrypt>=4.2.0",
+  "python-multipart>=0.0.17",
+  "celery[redis]>=5.4.0",
+  "redis>=5.2.0",
+  "httpx>=0.27.0",
+  "openai>=1.55.0",
+  "boto3>=1.35.0",
+  "pypdf>=5.1.0",
+  "python-docx>=1.1.0",
+  "openpyxl>=3.1.5",
+  "python-pptx>=1.0.2",
+  "beautifulsoup4>=4.12.0",
+  "lxml>=5.3.0",
+  "pillow>=11.0.0",
+  "pgvector>=0.3.6",
+  "structlog>=24.4.0",
+  "orjson>=3.10.0",
+  "sse-starlette>=2.1.0",
+  "opentelemetry-api>=1.28.0",
+  "opentelemetry-sdk>=1.28.0",
+  "opentelemetry-instrumentation-fastapi>=0.49b0",
+  "opentelemetry-exporter-otlp>=1.28.0",
+  "tenacity>=9.0.0",
+  "prometheus-client>=0.21.0",
+  "aiosqlite>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "aiosqlite>=0.20.0",
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "pytest-cov>=6.0.0",
+  "httpx>=0.27.0",
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  "factory-boy>=3.3.0",
+]
+ocr = ["pytesseract>=0.3.13"]
+anthropic = ["anthropic>=0.39.0"]
+
+[project.scripts]
+engineering-copilot-api = "apps.api.main:run"
+engineering-copilot-seed = "scripts.seed:main"
+engineering-copilot-eval = "tests.evaluation.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["packages", ".", "apps"]
+include = ["engineering_copilot*", "apps*", "scripts*"]
+exclude = ["tests*", "infrastructure*", "docs*"]
+
+[tool.setuptools.package-dir]
+"" = "."
+engineering_copilot = "packages/engineering_copilot"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["packages", "apps", "."]
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = [
+  "integration: tests that need postgres/redis",
+  "evaluation: AI evaluation suite",
+  "security: authorization and tenant isolation",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["packages", "apps", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+packages = ["engineering_copilot"]

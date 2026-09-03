@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1016;
+  --panel: #121821;
+  --line: #243140;
+  --text: #e8eef6;
+  --muted: #8b9bb0;
+  --accent: #d97706;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f43f5e;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3a4c transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}

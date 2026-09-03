@@ -1,0 +1,61 @@
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+secrets/
+.secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.log
+
+# Node
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Data
+data/
+uploads/
+.minio/
+postgres-data/
+redis-data/
+*.sqlite
+*.db
+
+# Test / eval artifacts
+.evaluation-results/
+coverage.xml
+
+# OS
+desktop.ini
